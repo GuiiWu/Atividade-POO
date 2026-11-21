@@ -1,0 +1,74 @@
+# API de Livros
+
+Atividade N3 I de Programação Orientada a Objetos (ADS - UNIFASIPE).
+
+API REST feita com Spring Boot e Spring Data JPA que faz o CRUD da tabela `livros` em um banco MySQL.
+
+## Tecnologias
+
+- Java 21
+- Spring Boot 4 (Web MVC, Data JPA, Validation)
+- MySQL 8
+- Maven
+
+## Estrutura
+
+```
+src/main/java/br/com/biblioteca/apilivros
+├── controller/LivroController.java     rotas /livros
+├── exception/LivroNaoEncontradoException.java
+├── exception/TratadorDeErros.java      respostas 400 e 404
+├── model/Livro.java                    entidade da tabela livros
+├── repository/LivroRepository.java     JpaRepository
+└── service/LivroService.java           regras do CRUD
+```
+
+O script da tabela está em `banco/livros.sql`.
+
+## Como rodar
+
+1. Subir o MySQL (o `docker-compose.yml` já cria o banco `biblioteca` e a tabela):
+
+```
+docker compose up -d
+```
+
+Se preferir usar um MySQL instalado, crie o banco `biblioteca`, rode o `banco/livros.sql` e ajuste usuário e senha no `application.properties`.
+
+2. Rodar a API:
+
+```
+mvnw spring-boot:run
+```
+
+A API sobe em `http://localhost:8080`.
+
+3. Rodar os testes:
+
+```
+mvnw test
+```
+
+## Rotas
+
+| Método | Rota | Descrição | Retorno |
+|---|---|---|---|
+| POST | /livros | Salva um novo livro | 201 |
+| GET | /livros | Lista todos os livros | 200 |
+| GET | /livros/{id} | Busca um livro pelo id | 200 ou 404 |
+| PUT | /livros/{id} | Atualiza um livro | 200, 400 ou 404 |
+| DELETE | /livros/{id} | Exclui um livro | 204 ou 404 |
+
+Corpo do POST e do PUT:
+
+```json
+{
+  "titulo": "Nome do Livro",
+  "autor": "Autor do Livro",
+  "codigoIsbn": "123456",
+  "preco": 54.99,
+  "anoPublicacao": "2025-01-01"
+}
+```
+
+Se faltar algum campo, o preço for negativo ou a data vier em outro formato, a API responde 400 dizendo o que está errado.
