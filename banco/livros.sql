@@ -1,0 +1,9 @@
+CREATE TABLE `livros` (
+  `id` BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `titulo` VARCHAR(255) NOT NULL,
+  `autor` VARCHAR(255) NOT NULL,
+  `codigo_isbn` VARCHAR(255) NOT NULL,
+  `preco` DECIMAL(10,2) NOT NULL,
+  `ano_publicacao` DATE NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=INNODB DEFAULT CHARSET=utf8mb4;

@@ -1,0 +1,11 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: mysql-biblioteca
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: biblioteca
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./banco/livros.sql:/docker-entrypoint-initdb.d/livros.sql
