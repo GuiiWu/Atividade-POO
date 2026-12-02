@@ -4,6 +4,8 @@ Atividade N3 I de Programação Orientada a Objetos (ADS - UNIFASIPE).
 
 API REST feita com Spring Boot e Spring Data JPA que faz o CRUD da tabela `livros` em um banco MySQL.
 
+O documento de entrega está em [docs/Atividade N3 I - Guilherme Bastian.pdf](docs/Atividade%20N3%20I%20-%20Guilherme%20Bastian.pdf).
+
 ## Tecnologias
 
 - Java 17 ou superior
