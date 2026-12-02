@@ -31,3 +31,6 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Banco SQLite local ###
+biblioteca.db
