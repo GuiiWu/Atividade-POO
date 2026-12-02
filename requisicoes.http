@@ -1,0 +1,32 @@
+### Salvar um novo livro
+POST http://localhost:8080/livros
+Content-Type: application/json
+
+{
+  "titulo": "Nome do Livro",
+  "autor": "Autor do Livro",
+  "codigoIsbn": "123456",
+  "preco": 54.99,
+  "anoPublicacao": "2025-01-01"
+}
+
+### Listar todos os livros
+GET http://localhost:8080/livros
+
+### Buscar um livro por ID
+GET http://localhost:8080/livros/1
+
+### Atualizar um livro existente
+PUT http://localhost:8080/livros/1
+Content-Type: application/json
+
+{
+  "titulo": "Nome do Livro Atualizado",
+  "autor": "Autor do Livro",
+  "codigoIsbn": "123456",
+  "preco": 60.00,
+  "anoPublicacao": "2025-01-01"
+}
+
+### Excluir um livro
+DELETE http://localhost:8080/livros/1
